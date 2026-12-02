@@ -13,8 +13,6 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # Proyek diunggah sebagai Mp3tagClone.zip (GitHub tidak mengekstrak zip otomatis),
-      # jadi diekstrak di sini sebelum build.
       - name: Extract project zip
         run: |
           unzip -q -o Mp3tagClone.zip -d "$RUNNER_TEMP/proj"
@@ -32,9 +30,6 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
